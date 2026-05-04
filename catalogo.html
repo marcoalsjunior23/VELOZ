@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Catálogo — VELOZ</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+.cat-main{display:grid;grid-template-columns:250px 1fr;min-height:80vh}
+.sidebar{border-right:1px solid var(--cz);padding:2rem 1.5rem;background:var(--p2);position:sticky;top:62px;height:calc(100vh - 62px);overflow-y:auto}
+.f-ttl{font-family:'DM Mono',monospace;font-size:.64rem;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:var(--lima);margin-bottom:.9rem;display:block}
+.f-grupo{margin-bottom:2rem}
+.f-check{display:flex;align-items:center;gap:.55rem;cursor:none;padding:.3rem 0}
+.f-check input{width:13px;height:13px;accent-color:var(--lima);cursor:none;flex-shrink:0}
+.f-check label{font-size:.84rem;color:var(--czl);cursor:none;transition:color .2s;font-weight:300}
+.f-check:hover label{color:var(--br)}
+.tam-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:.3rem}
+.tam-btn{background:var(--p3);border:1px solid var(--cz);color:var(--czl);font-family:'DM Mono',monospace;font-size:.72rem;padding:.45rem;cursor:none;text-align:center;transition:all .2s}
+.tam-btn:hover,.tam-btn.on{background:var(--lima);border-color:var(--lima);color:var(--p)}
+.f-range{width:100%;accent-color:var(--lima);cursor:none;margin-top:.5rem}
+.f-preco{display:flex;align-items:center;gap:.5rem;font-family:'DM Mono',monospace;font-size:.75rem;color:var(--czl)}
+.btn-limpar{width:100%;background:none;border:1px solid var(--cz);color:var(--czl);font-family:'DM Mono',monospace;font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;padding:.55rem;cursor:none;transition:border-color .2s,color .2s}
+.btn-limpar:hover{border-color:var(--lima);color:var(--lima)}
+.prods-area{padding:1.5rem 2rem;background:var(--p)}
+.topbar-cat{display:flex;align-items:center;justify-content:space-between;margin-bottom:1.5rem;flex-wrap:wrap;gap:1rem}
+.prods-count{font-family:'DM Mono',monospace;font-size:.72rem;color:var(--czl);letter-spacing:.08em}
+.prods-order{background:var(--p3);border:1px solid var(--cz);color:var(--br);font-family:'DM Mono',monospace;font-size:.7rem;letter-spacing:.06em;padding:.45rem .9rem;cursor:none;outline:none}
+.cat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:.7rem}
+.mob-filter-btn{display:none;background:var(--p3);border:1px solid var(--cz);color:var(--br);font-family:'DM Mono',monospace;font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;padding:.55rem 1rem;cursor:none;align-items:center;gap:.4rem}
+@media(max-width:991px){
+  .cat-main{grid-template-columns:1fr}
+  .sidebar{position:fixed;left:-270px;top:0;bottom:0;z-index:300;height:100vh;transition:left .35s;padding-top:5rem}
+  .sidebar.open{left:0}
+  .mob-filter-btn{display:flex}
+  .prods-area{padding:1.5rem}
+  .cat-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:480px){.cat-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="cursor"></div><div class="cursor-ring"></div>
+<div class="cart-overlay" id="cartOverlay"></div>
+<div class="cart-drawer" id="cartDrawer">
+  <div class="cart-head"><span class="cart-head-title">CARRINHO</span><button class="cart-x" onclick="closeCart()"><i class="bi bi-x-lg"></i></button></div>
+  <div class="cart-body" id="cartBody"></div>
+  <div class="cart-foot"><div class="cart-total"><span class="cart-total-lbl">Total</span><span class="cart-total-val" id="cartTotalVal">R$ 0,00</span></div><a href="carrinho.html" class="btn-v w-100 mb-2" style="display:flex">Ver carrinho <i class="bi bi-arrow-right ms-1"></i></a><p class="cart-frete">Frete grátis acima de R$ 299</p></div>
+</div>
+<div id="topbar"><div class="topbar-track"><span>🔥 DROP: Air Max Lime</span><span>📦 Frete grátis +R$299</span><span>↩️ Troca em 30 dias</span><span>⚡ Novos drops toda semana</span><span>🔥 DROP: Air Max Lime</span><span>📦 Frete grátis +R$299</span><span>↩️ Troca em 30 dias</span><span>⚡ Novos drops toda semana</span></div></div>
+<nav id="nav">
+  <a href="index.html" class="nav-logo"><svg viewBox="0 0 130 34" fill="none"><text x="0" y="30" font-family="Bebas Neue,sans-serif" font-size="34" letter-spacing="2" fill="#F2F2F0">VEL</text><text x="78" y="30" font-family="Bebas Neue,sans-serif" font-size="34" letter-spacing="2" fill="#C8F135">O</text><text x="106" y="30" font-family="Bebas Neue,sans-serif" font-size="34" letter-spacing="2" fill="#1A6BFF" transform="skewX(-10) translate(4,0)">Z</text></svg></a>
+  <ul class="nav-links"><li><a href="index.html">Home</a></li><li><a href="catalogo.html">Catálogo</a></li><li><a href="sobre.html">Sobre</a></li></ul>
+  <div class="nav-icons"><button class="nav-icon"><i class="bi bi-search"></i></button><button class="nav-icon" onclick="openCart()"><i class="bi bi-bag"></i><span class="cart-badge">0</span></button></div>
+  <button class="nav-tog"><span></span><span></span><span></span></button>
+</nav>
+<div class="phero"><div class="phero-bg" style="background-image:url('https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=1400&q=80')"></div><div class="phero-content"><span class="slbl">Todos os produtos</span><h1>CATÁ<span>LOGO</span></h1></div></div>
+<div class="cat-main">
+  <aside class="sidebar" id="sidebar">
+    <div class="f-grupo"><span class="f-ttl">Categoria</span><div class="f-check"><input type="checkbox" checked id="c1"><label for="c1">Todos</label></div><div class="f-check"><input type="checkbox" id="c2"><label for="c2">Tênis</label></div><div class="f-check"><input type="checkbox" id="c3"><label for="c3">Streetwear</label></div><div class="f-check"><input type="checkbox" id="c4"><label for="c4">Drops</label></div><div class="f-check"><input type="checkbox" id="c5"><label for="c5">Sale</label></div></div>
+    <div class="f-grupo"><span class="f-ttl">Tamanho</span><div class="tam-grid"><button class="tam-btn">38</button><button class="tam-btn on">39</button><button class="tam-btn">40</button><button class="tam-btn">41</button><button class="tam-btn on">42</button><button class="tam-btn">43</button><button class="tam-btn">44</button><button class="tam-btn">45</button></div></div>
+    <div class="f-grupo"><span class="f-ttl">Preço máximo</span><div class="f-preco"><span>R$0</span><span id="pv" style="color:var(--lima);flex:1;text-align:center">R$800</span><span>R$1.500</span></div><input type="range" class="f-range" min="0" max="1500" value="800" oninput="document.getElementById('pv').textContent='R$'+this.value"></div>
+    <div class="f-grupo"><span class="f-ttl">Marcas</span><div class="f-check"><input type="checkbox" checked><label>Veloz Originals</label></div><div class="f-check"><input type="checkbox" checked><label>Urban Kicks</label></div><div class="f-check"><input type="checkbox"><label>Street Co.</label></div><div class="f-check"><input type="checkbox"><label>Block Brand</label></div><div class="f-check"><input type="checkbox"><label>Sole Theory</label></div></div>
+    <button class="btn-limpar">Limpar filtros</button>
+  </aside>
+  <div class="prods-area">
+    <div class="topbar-cat">
+      <div style="display:flex;align-items:center;gap:1rem">
+        <button class="mob-filter-btn" onclick="document.getElementById('sidebar').classList.toggle('open')"><i class="bi bi-sliders"></i>Filtros</button>
+        <span class="prods-count">24 produtos encontrados</span>
+      </div>
+      <select class="prods-order"><option>Relevância</option><option>Menor preço</option><option>Maior preço</option><option>Novidades</option></select>
+    </div>
+    <div class="cat-grid">
+      <div class="pcard rev"><div class="pcard-img"><img class="img-a" src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=600&q=80" alt=""><img class="img-b" src="https://images.unsplash.com/photo-1539185441755-769473a23570?w=600&q=80" alt=""><div class="pcard-bdgs"><span class="bdg-lima">HOT</span></div><div class="pcard-acts"><button class="pcard-act"><i class="bi bi-heart"></i></button><button class="pcard-act" onclick="addCart('Air Max Lime','689,90','https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=120')"><i class="bi bi-bag-plus"></i></button></div></div><div class="pcard-info"><div class="pcard-marca">Veloz Originals</div><div class="pcard-nome">Air Max Lime Edition</div><div><span class="pcard-preco">R$ 689,90</span></div><div class="pcard-estoque">⚠ Apenas 3 pares!</div></div></div>
+      <div class="pcard rev" data-d=".06"><div class="pcard-img"><img class="img-a" src="https://images.unsplash.com/photo-1600269452121-4f2416e55c28?w=600&q=80" alt=""><img class="img-b" src="https://images.unsplash.com/photo-1608231387042-66d1773070a5?w=600&q=80" alt=""><div class="pcard-bdgs"><span class="bdg-azul">NOVO</span></div><div class="pcard-acts"><button class="pcard-act"><i class="bi bi-heart"></i></button><button class="pcard-act" onclick="addCart('Urban Blue Runner','549,90','https://images.unsplash.com/photo-1600269452121-4f2416e55c28?w=120')"><i class="bi bi-bag-plus"></i></button></div></div><div class="pcard-info"><div class="pcard-marca">Urban Kicks</div><div class="pcard-nome">Urban Blue Runner</div><div><span class="pcard-preco">R$ 549,90</span><span class="pcard-preco-old">R$ 699,90</span></div></div></div>
+      <div class="pcard rev" data-d=".12"><div class="pcard-img"><img class="img-a" src="https://images.unsplash.com/photo-1491553895911-0055eca6402d?w=600&q=80" alt=""><img class="img-b" src="https://images.unsplash.com/photo-1460353581641-37baddab0fa2?w=600&q=80" alt=""><div class="pcard-bdgs"><span class="bdg-verm">SALE</span></div><div class="pcard-acts"><button class="pcard-act"><i class="bi bi-heart"></i></button><button class="pcard-act" onclick="addCart('Street Runner Pro','419,90','https://images.unsplash.com/photo-1491553895911-0055eca6402d?w=120')"><i class="bi bi-bag-plus"></i></button></div></div><div class="pcard-info"><div class="pcard-marca">Street Co.</div><div class="pcard-nome">Street Runner Pro</div><div><span class="pcard-preco">R$ 419,90</span><span class="pcard-preco-old">R$ 580,00</span></div></div></div>
+      <div class="pcard rev" data-d=".18"><div class="pcard-img"><img class="img-a" src="https://images.unsplash.com/photo-1539185441755-769473a23570?w=600&q=80" alt=""><img class="img-b" src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=600&q=80" alt=""><div class="pcard-acts"><button class="pcard-act"><i class="bi bi-heart"></i></button><button class="pcard-act" onclick="addCart('Block Classic OG','479,90','https://images.unsplash.com/photo-1539185441755-769473a23570?w=120')"><i class="bi bi-bag-plus"></i></button></div></div><div class="pcard-info"><div class="pcard-marca">Block Brand</div><div class="pcard-nome">Block Classic OG</div><div><span class="pcard-preco">R$ 479,90</span></div></div></div>
+      <div class="pcard rev" data-d=".24"><div class="pcard-img"><img class="img-a" src="https://images.unsplash.com/photo-1460353581641-37baddab0fa2?w=600&q=80" alt=""><img class="img-b" src="https://images.unsplash.com/photo-1491553895911-0055eca6402d?w=600&q=80" alt=""><div class="pcard-bdgs"><span class="bdg-azul">NOVO</span></div><div class="pcard-acts"><button class="pcard-act"><i class="bi bi-heart"></i></button><button class="pcard-act" onclick="addCart('Sole Theory X Mid','529,90','https://images.unsplash.com/photo-1460353581641-37baddab0fa2?w=120')"><i class="bi bi-bag-plus"></i></button></div></div><div class="pcard-info"><div class="pcard-marca">Sole Theory</div><div class="pcard-nome">Sole Theory X Mid</div><div><span class="pcard-preco">R$ 529,90</span></div></div></div>
+      <div class="pcard rev" data-d=".3"><div class="pcard-img"><img class="img-a" src="https://images.unsplash.com/photo-1608231387042-66d1773070a5?w=600&q=80" alt=""><img class="img-b" src="https://images.unsplash.com/photo-1600269452121-4f2416e55c28?w=600&q=80" alt=""><div class="pcard-bdgs"><span class="bdg-lima">DROP</span></div><div class="pcard-acts"><button class="pcard-act"><i class="bi bi-heart"></i></button><button class="pcard-act" onclick="addCart('Veloz Drop 001 Limited','759,90','https://images.unsplash.com/photo-1608231387042-66d1773070a5?w=120')"><i class="bi bi-bag-plus"></i></button></div></div><div class="pcard-info"><div class="pcard-marca">Veloz Originals</div><div class="pcard-nome">Veloz Drop 001 Limited</div><div><span class="pcard-preco">R$ 759,90</span></div><div class="pcard-estoque">⚠ Últimas unidades!</div></div></div>
+    </div>
+    <div class="text-center mt-4 rev"><button class="btn-vo" onclick="showToast('✓ Mais produtos carregados')">Carregar mais <i class="bi bi-arrow-down ms-1"></i></button></div>
+  </div>
+</div>
+<footer class="rodape">
+  <div class="rodape-grid">
+    <div><a href="index.html" class="rodape-logo"><svg viewBox="0 0 130 34" fill="none"><text x="0" y="30" font-family="Bebas Neue,sans-serif" font-size="34" letter-spacing="2" fill="#F2F2F0">VEL</text><text x="78" y="30" font-family="Bebas Neue,sans-serif" font-size="34" letter-spacing="2" fill="#C8F135">O</text><text x="106" y="30" font-family="Bebas Neue,sans-serif" font-size="34" letter-spacing="2" fill="#1A6BFF" transform="skewX(-10) translate(4,0)">Z</text></svg></a><p class="rodape-desc">Sneakers & Streetwear em Campinas.</p><div class="rodape-soc"><a href="#"><i class="bi bi-instagram"></i></a><a href="#"><i class="bi bi-tiktok"></i></a><a href="#"><i class="bi bi-whatsapp"></i></a></div></div>
+    <div><p class="rodape-ttl">Navegação</p><ul class="rodape-lst"><li><a href="index.html">Home</a></li><li><a href="catalogo.html">Catálogo</a></li><li><a href="sobre.html">Sobre</a></li></ul></div>
+    <div><p class="rodape-ttl">Categorias</p><ul class="rodape-lst"><li><a href="#">Tênis</a></li><li><a href="#">Streetwear</a></li><li><a href="#">Drops</a></li><li><a href="#">Sale</a></li></ul></div>
+    <div><p class="rodape-ttl">Ajuda</p><ul class="rodape-lst"><li><a href="#">Trocas</a></li><li><a href="#">Frete</a></li><li><a href="#">Tamanhos</a></li></ul></div>
+  </div>
+  <div class="rodape-bot"><p>© 2024 VELOZ Sneakers & Streetwear · Todos os direitos reservados</p><p class="rodape-fict"><i class="bi bi-info-circle me-1"></i>Esta é uma loja fictícia criada exclusivamente para fins de portfólio.</p><p class="rodape-credito">Site desenvolvido por <a href="#">Marco</a> · Portfólio de desenvolvimento web</p></div>
+</footer>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="script.js"></script>
+<script>
+document.querySelectorAll('.tam-btn').forEach(btn=>{
+  btn.addEventListener('click',()=>{document.querySelectorAll('.tam-btn').forEach(b=>b.classList.remove('on'));btn.classList.add('on')});
+});
+</script>
+</body>
+</html>

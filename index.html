@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>VELOZ — Sneakers & Streetwear · Campinas</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+/* ─── HERO ─── */
+#hero{min-height:100vh;display:grid;grid-template-columns:1fr 1fr;position:relative;overflow:hidden}
+.hero-l{background:var(--p);display:flex;flex-direction:column;justify-content:center;padding:7rem 4rem 4rem 5rem;position:relative;z-index:2}
+.hero-eyebrow{font-family:'DM Mono',monospace;font-size:.68rem;font-weight:500;letter-spacing:.25em;text-transform:uppercase;color:var(--czl);margin-bottom:1.5rem;display:flex;align-items:center;gap:.7rem;opacity:0;animation:fadeUp .7s ease forwards .2s}
+.hero-eyebrow::before{content:'';width:22px;height:1px;background:var(--lima)}
+.hero-title{font-family:'Bebas Neue',sans-serif;font-size:clamp(5rem,13vw,11rem);line-height:.88;letter-spacing:.02em;color:var(--br);margin-bottom:2rem;opacity:0;animation:fadeUp .7s ease forwards .4s}
+.hero-title .lima{color:var(--lima)}
+.hero-title .azul{color:var(--azul)}
+.hero-sub{font-size:1rem;font-weight:300;color:var(--czl);line-height:1.8;max-width:340px;margin-bottom:2.5rem;opacity:0;animation:fadeUp .7s ease forwards .6s}
+.hero-btns{display:flex;gap:.75rem;flex-wrap:wrap;opacity:0;animation:fadeUp .7s ease forwards .8s}
+.hero-r{position:relative;overflow:hidden;background:var(--p3)}
+.hero-r img{width:100%;height:100%;object-fit:cover;filter:brightness(.6) saturate(.5);transition:transform 8s ease,filter .5s}
+#hero:hover .hero-r img{transform:scale(1.04);filter:brightness(.5) saturate(.7)}
+.hero-r-overlay{position:absolute;inset:0;background:linear-gradient(to right,var(--p) 0%,transparent 25%);z-index:1}
+.hero-tag{position:absolute;bottom:2rem;right:2rem;z-index:2;background:var(--lima);color:var(--p);font-family:'Bebas Neue',sans-serif;font-size:1.05rem;letter-spacing:.1em;padding:.45rem 1rem;opacity:0;animation:fadeUp .7s ease forwards 1s}
+.hero-scroll{position:absolute;bottom:2rem;left:5rem;z-index:3;display:flex;align-items:center;gap:.65rem;opacity:0;animation:fadeUp .7s ease forwards 1.2s}
+.hero-scroll-line{width:36px;height:1px;background:rgba(200,241,53,.25)}
+.hero-scroll span{font-family:'DM Mono',monospace;font-size:.62rem;letter-spacing:.2em;text-transform:uppercase;color:var(--czl)}
+
+/* ─── TICKER MARCAS ─── */
+.ticker-m{background:var(--p2);border-top:1px solid var(--cz);border-bottom:1px solid var(--cz);padding:.85rem 0;overflow:hidden}
+.ticker-m .topbar-track span{font-family:'Bebas Neue',sans-serif;font-size:1.05rem;letter-spacing:.2em;color:rgba(242,242,240,.14);gap:.9rem}
+.ticker-m .topbar-track span i{color:rgba(200,241,53,.15);font-size:.55rem;transform:rotate(45deg)}
+
+/* ─── DROPS ─── */
+.sec-drops{padding:5rem 2.5rem;background:var(--p)}
+.sec-head{display:flex;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;gap:1rem;margin-bottom:2.5rem}
+.drops-grid{display:grid;grid-template-columns:1fr 1fr;gap:.75rem}
+.drop-card{position:relative;overflow:hidden;cursor:none;min-height:480px;display:flex;align-items:flex-end}
+.drop-card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.38) saturate(.4);transition:transform .6s,filter .4s}
+.drop-card:hover img{transform:scale(1.05);filter:brightness(.25) saturate(.5)}
+.drop-ov-lima{position:absolute;inset:0;background:linear-gradient(to top,rgba(200,241,53,.2) 0%,transparent 55%)}
+.drop-ov-azul{position:absolute;inset:0;background:linear-gradient(to top,rgba(26,107,255,.22) 0%,transparent 55%)}
+.drop-content{position:relative;z-index:2;padding:2.5rem;width:100%}
+.drop-tag{font-family:'DM Mono',monospace;font-size:.65rem;font-weight:500;letter-spacing:.2em;text-transform:uppercase;display:block;margin-bottom:.65rem}
+.drop-tag-lima{color:var(--lima)} .drop-tag-azul{color:var(--azulL)}
+.drop-nome{font-family:'Bebas Neue',sans-serif;font-size:clamp(2rem,4vw,3rem);letter-spacing:.04em;line-height:.92;color:var(--br);margin-bottom:.65rem}
+.drop-preco{font-family:'Bebas Neue',sans-serif;font-size:1.5rem;letter-spacing:.04em;margin-bottom:1rem}
+.drop-preco-lima{color:var(--lima)} .drop-preco-azul{color:var(--azulL)}
+.drop-timer{display:flex;align-items:center;gap:.45rem;font-family:'DM Mono',monospace;font-size:.7rem;color:rgba(242,242,240,.45);margin-bottom:1.4rem}
+.drop-timer .countdown{color:var(--br);font-weight:500}
+
+/* ─── PRODUTOS ─── */
+.sec-prods{padding:5rem 2.5rem;background:var(--p2);border-top:1px solid var(--cz)}
+.prods-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:.75rem}
+
+/* ─── BANNER CATS ─── */
+.sec-cats{display:grid;grid-template-columns:1fr 1fr}
+.cat-item{position:relative;min-height:400px;overflow:hidden;cursor:none;display:flex;align-items:flex-end}
+.cat-item img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.38) saturate(.4);transition:transform .6s,filter .4s}
+.cat-item:hover img{transform:scale(1.04);filter:brightness(.25) saturate(.6)}
+.cat-ov-lima{position:absolute;inset:0;background:linear-gradient(to top,rgba(200,241,53,.18) 0%,transparent 55%)}
+.cat-ov-azul{position:absolute;inset:0;background:linear-gradient(to top,rgba(26,107,255,.18) 0%,transparent 55%)}
+.cat-content{position:relative;z-index:2;padding:2.5rem}
+.cat-nome{font-family:'Bebas Neue',sans-serif;font-size:clamp(2.5rem,5vw,4rem);letter-spacing:.04em;line-height:.9;color:var(--br);margin-bottom:1.1rem}
+
+/* ─── PORQUE ─── */
+.sec-porque{padding:5rem 2.5rem;background:var(--p);border-top:1px solid var(--cz)}
+.porque-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--cz);border:1px solid var(--cz);margin-top:3rem}
+.porque-item{background:var(--p);padding:2.5rem 2rem;transition:background .2s}
+.porque-item:hover{background:var(--p2)}
+.porque-icon{font-size:1.75rem;color:var(--lima);display:block;margin-bottom:1.25rem}
+.porque-ttl{font-family:'Bebas Neue',sans-serif;font-size:1.5rem;letter-spacing:.04em;color:var(--br);margin-bottom:.6rem}
+.porque-txt{font-size:.875rem;font-weight:300;color:var(--czl);line-height:1.8}
+
+/* ─── DEPOIMENTOS ─── */
+.sec-dep{padding:5rem 2.5rem;background:var(--p2);border-top:1px solid var(--cz)}
+.dep-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:.75rem;margin-top:2.5rem}
+.dep-card{background:var(--p3);border:1px solid var(--cz);padding:1.85rem 1.6rem;transition:border-color .2s}
+.dep-card:hover{border-color:rgba(200,241,53,.25)}
+.dep-stars{color:var(--lima);font-size:.8rem;letter-spacing:.1em;margin-bottom:.75rem}
+.dep-txt{font-size:.88rem;font-weight:300;color:var(--br2);line-height:1.75;font-style:italic;margin-bottom:1.25rem}
+.dep-autor{display:flex;align-items:center;gap:.75rem}
+.dep-foto{width:40px;height:40px;border-radius:50%;object-fit:cover;filter:saturate(.35)}
+.dep-nome{font-weight:600;font-size:.85rem;color:var(--br)}
+.dep-tipo{font-size:.72rem;color:var(--czl);font-family:'DM Mono',monospace}
+
+/* ─── NEWSLETTER ─── */
+.sec-news{background:var(--lima);padding:4rem 2.5rem;display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center}
+.news-ttl{font-family:'Bebas Neue',sans-serif;font-size:clamp(2rem,4vw,3.5rem);letter-spacing:.04em;line-height:.92;color:var(--p)}
+.news-sub{font-size:.9rem;color:rgba(13,13,13,.55);margin-top:.5rem;font-weight:300}
+.news-form{display:flex;gap:.5rem}
+.news-input{flex:1;font-family:'DM Mono',monospace;font-size:.76rem;background:rgba(13,13,13,.12);border:1px solid rgba(13,13,13,.2);color:var(--p);padding:.82rem 1.1rem;outline:none;transition:border-color .2s}
+.news-input::placeholder{color:rgba(13,13,13,.38)}
+.news-input:focus{border-color:rgba(13,13,13,.5);background:rgba(13,13,13,.18)}
+.btn-news{background:var(--p);color:var(--lima);font-family:'DM Mono',monospace;font-size:.73rem;font-weight:500;letter-spacing:.1em;text-transform:uppercase;padding:.82rem 1.4rem;border:none;cursor:none;transition:background .2s;white-space:nowrap}
+.btn-news:hover{background:var(--p3)}
+
+/* RESPONSIVO HOME */
+@media(max-width:991px){
+  #hero{grid-template-columns:1fr}
+  .hero-l{padding:7rem 1.5rem 3rem}
+  .hero-r{min-height:60vw}
+  .hero-scroll{left:1.5rem}
+  .drops-grid{grid-template-columns:1fr}
+  .drop-card{min-height:360px}
+  .prods-grid{grid-template-columns:repeat(2,1fr)}
+  .sec-cats{grid-template-columns:1fr}
+  .cat-item{min-height:280px}
+  .porque-grid{grid-template-columns:1fr}
+  .dep-grid{grid-template-columns:1fr}
+  .sec-news{grid-template-columns:1fr;gap:2rem;padding:3rem 1.5rem}
+  .news-form{flex-direction:column}
+  .sec-drops,.sec-prods,.sec-porque,.sec-dep{padding:4rem 1.5rem}
+}
+@media(max-width:576px){.prods-grid{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<div class="cursor"></div><div class="cursor-ring"></div>
+
+<!-- CART DRAWER -->
+<div class="cart-overlay" id="cartOverlay"></div>
+<div class="cart-drawer" id="cartDrawer">
+  <div class="cart-head">
+    <span class="cart-head-title">CARRINHO</span>
+    <button class="cart-x" onclick="closeCart()"><i class="bi bi-x-lg"></i></button>
+  </div>
+  <div class="cart-body" id="cartBody"></div>
+  <div class="cart-foot">
+    <div class="cart-total">
+      <span class="cart-total-lbl">Total</span>
+      <span class="cart-total-val" id="cartTotalVal">R$ 0,00</span>
+    </div>
+    <a href="carrinho.html" class="btn-v w-100 mb-2" style="display:flex">Ver carrinho completo <i class="bi bi-arrow-right ms-1"></i></a>
+    <p class="cart-frete">Frete grátis acima de R$ 299</p>
+  </div>
+</div>
+
+<!-- TOPBAR -->
+<div id="topbar">
+  <div class="topbar-track">
+    <span>🔥 DROP: Air Max Lime exclusivo</span><span>📦 Frete grátis acima de R$ 299</span>
+    <span>↩️ Troca em 30 dias</span><span>⚡ Novos drops toda semana</span>
+    <span>🔥 DROP: Air Max Lime exclusivo</span><span>📦 Frete grátis acima de R$ 299</span>
+    <span>↩️ Troca em 30 dias</span><span>⚡ Novos drops toda semana</span>
+  </div>
+</div>
+
+<!-- NAV -->
+<nav id="nav">
+  <a href="index.html" class="nav-logo">
+    <svg viewBox="0 0 130 34" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <text x="0" y="30" font-family="Bebas Neue,sans-serif" font-size="34" letter-spacing="2" fill="#F2F2F0">VEL</text>
+      <text x="78" y="30" font-family="Bebas Neue,sans-serif" font-size="34" letter-spacing="2" fill="#C8F135">O</text>
+      <text x="106" y="30" font-family="Bebas Neue,sans-serif" font-size="34" letter-spacing="2" fill="#1A6BFF" transform="skewX(-10) translate(4,0)">Z</text>
+    </svg>
+  </a>
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="catalogo.html">Catálogo</a></li>
+    <li><a href="sobre.html">Sobre</a></li>
+  </ul>
+  <div class="nav-icons">
+    <button class="nav-icon" title="Buscar"><i class="bi bi-search"></i></button>
+    <button class="nav-icon" onclick="openCart()">
+      <i class="bi bi-bag"></i>
+      <span class="cart-badge">0</span>
+    </button>
+  </div>
+  <button class="nav-tog"><span></span><span></span><span></span></button>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-l">
+    <span class="hero-eyebrow">Campinas · Sneakers & Streetwear</span>
+    <h1 class="hero-title">DROPE<br><span class="lima">SEU</span><br><span class="azul">ESTILO</span></h1>
+    <p class="hero-sub">Tênis exclusivos, drops limitados e streetwear selecionado. Não é pra todo mundo — é pra quem sabe o que quer.</p>
+    <div class="hero-btns">
+      <a href="catalogo.html" class="btn-v"><i class="bi bi-lightning-charge-fill"></i>Explorar coleção</a>
+      <a href="#drops" class="btn-vo">Ver drops</a>
+    </div>
+    <div class="hero-scroll">
+      <div class="hero-scroll-line"></div>
+      <span>scroll</span>
+    </div>
+  </div>
+  <div class="hero-r">
+    <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=1200&q=85" alt="VELOZ">
+    <div class="hero-r-overlay"></div>
+    <div class="hero-tag">NEW DROP 2024</div>
+  </div>
+</section>
+
+<!-- TICKER MARCAS -->
+<div class="ticker-m">
+  <div class="topbar-track" style="animation-duration:28s">
+    <span>VELOZ ORIGINALS <i class="bi bi-diamond-fill"></i></span>
+    <span>URBAN KICKS <i class="bi bi-diamond-fill"></i></span>
+    <span>STREET CO. <i class="bi bi-diamond-fill"></i></span>
+    <span>DROP CULTURE <i class="bi bi-diamond-fill"></i></span>
+    <span>BLOCK BRAND <i class="bi bi-diamond-fill"></i></span>
+    <span>SOLE THEORY <i class="bi bi-diamond-fill"></i></span>
+    <span>VELOZ ORIGINALS <i class="bi bi-diamond-fill"></i></span>
+    <span>URBAN KICKS <i class="bi bi-diamond-fill"></i></span>
+    <span>STREET CO. <i class="bi bi-diamond-fill"></i></span>
+    <span>DROP CULTURE <i class="bi bi-diamond-fill"></i></span>
+    <span>BLOCK BRAND <i class="bi bi-diamond-fill"></i></span>
+    <span>SOLE THEORY <i class="bi bi-diamond-fill"></i></span>
+  </div>
+</div>
+
+<!-- DROPS -->
+<section class="sec-drops" id="drops">
+  <div class="sec-head rev">
+    <div><span class="slbl">Lançamentos</span><h2 class="stitle">DROPS<br>EXCLUSIVOS</h2></div>
+  </div>
+  <div class="drops-grid">
+    <div class="drop-card rev">
+      <img src="https://images.unsplash.com/photo-1600269452121-4f2416e55c28?w=900&q=80" alt="Air Veloz Pro">
+      <div class="drop-ov-lima"></div>
+      <div class="drop-content">
+        <span class="drop-tag drop-tag-lima">⚡ Drop limitado</span>
+        <div class="drop-nome">Air Veloz<br>Pro 2024</div>
+        <div class="drop-preco drop-preco-lima">R$ 689,90</div>
+        <div class="drop-timer"><i class="bi bi-clock"></i> Acaba em <span class="countdown" data-h="18"></span></div>
+        <a href="produto.html" class="btn-v">Ver tênis <i class="bi bi-arrow-right ms-1"></i></a>
+      </div>
+    </div>
+    <div class="drop-card rev" data-d=".15">
+      <img src="https://images.unsplash.com/photo-1491553895911-0055eca6402d?w=900&q=80" alt="Block Runner">
+      <div class="drop-ov-azul"></div>
+      <div class="drop-content">
+        <span class="drop-tag drop-tag-azul">🔵 Novo</span>
+        <div class="drop-nome">Block<br>Runner V2</div>
+        <div class="drop-preco drop-preco-azul">R$ 549,90</div>
+        <div class="drop-timer"><i class="bi bi-clock"></i> Acaba em <span class="countdown" data-h="36"></span></div>
+        <a href="produto.html" class="btn-az">Ver tênis <i class="bi bi-arrow-right ms-1"></i></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUTOS DESTAQUE -->
+<section class="sec-prods">
+  <div class="sec-head rev">
+    <div><span class="slbl">Mais vendidos</span><h2 class="stitle">EM DESTAQUE</h2></div>
+    <a href="catalogo.html" class="btn-vo">Ver tudo <i class="bi bi-arrow-right ms-1"></i></a>
+  </div>
+  <div class="prods-grid">
+    <div class="pcard rev">
+      <div class="pcard-img">
+        <img class="img-a" src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=600&q=80" alt="">
+        <img class="img-b" src="https://images.unsplash.com/photo-1539185441755-769473a23570?w=600&q=80" alt="">
+        <div class="pcard-bdgs"><span class="bdg-lima">HOT</span></div>
+        <div class="pcard-acts">
+          <button class="pcard-act" title="Favoritar"><i class="bi bi-heart"></i></button>
+          <button class="pcard-act" title="Adicionar" onclick="addCart('Air Max Lime','689,90','https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=120')"><i class="bi bi-bag-plus"></i></button>
+        </div>
+      </div>
+      <div class="pcard-info">
+        <div class="pcard-marca">Veloz Originals</div>
+        <div class="pcard-nome">Air Max Lime Edition</div>
+        <div><span class="pcard-preco">R$ 689,90</span></div>
+        <div class="pcard-estoque">⚠ Apenas 3 pares!</div>
+      </div>
+    </div>
+    <div class="pcard rev" data-d=".08">
+      <div class="pcard-img">
+        <img class="img-a" src="https://images.unsplash.com/photo-1600269452121-4f2416e55c28?w=600&q=80" alt="">
+        <img class="img-b" src="https://images.unsplash.com/photo-1608231387042-66d1773070a5?w=600&q=80" alt="">
+        <div class="pcard-bdgs"><span class="bdg-azul">NOVO</span></div>
+        <div class="pcard-acts">
+          <button class="pcard-act"><i class="bi bi-heart"></i></button>
+          <button class="pcard-act" onclick="addCart('Urban Blue Runner','549,90','https://images.unsplash.com/photo-1600269452121-4f2416e55c28?w=120')"><i class="bi bi-bag-plus"></i></button>
+        </div>
+      </div>
+      <div class="pcard-info">
+        <div class="pcard-marca">Urban Kicks</div>
+        <div class="pcard-nome">Urban Blue Runner</div>
+        <div><span class="pcard-preco">R$ 549,90</span><span class="pcard-preco-old">R$ 699,90</span></div>
+      </div>
+    </div>
+    <div class="pcard rev" data-d=".16">
+      <div class="pcard-img">
+        <img class="img-a" src="https://images.unsplash.com/photo-1491553895911-0055eca6402d?w=600&q=80" alt="">
+        <img class="img-b" src="https://images.unsplash.com/photo-1460353581641-37baddab0fa2?w=600&q=80" alt="">
+        <div class="pcard-bdgs"><span class="bdg-verm">SALE</span></div>
+        <div class="pcard-acts">
+          <button class="pcard-act"><i class="bi bi-heart"></i></button>
+          <button class="pcard-act" onclick="addCart('Street Runner Pro','419,90','https://images.unsplash.com/photo-1491553895911-0055eca6402d?w=120')"><i class="bi bi-bag-plus"></i></button>
+        </div>
+      </div>
+      <div class="pcard-info">
+        <div class="pcard-marca">Street Co.</div>
+        <div class="pcard-nome">Street Runner Pro</div>
+        <div><span class="pcard-preco">R$ 419,90</span><span class="pcard-preco-old">R$ 580,00</span></div>
+      </div>
+    </div>
+    <div class="pcard rev" data-d=".24">
+      <div class="pcard-img">
+        <img class="img-a" src="https://images.unsplash.com/photo-1539185441755-769473a23570?w=600&q=80" alt="">
+        <img class="img-b" src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=600&q=80" alt="">
+        <div class="pcard-acts">
+          <button class="pcard-act"><i class="bi bi-heart"></i></button>
+          <button class="pcard-act" onclick="addCart('Block Classic OG','479,90','https://images.unsplash.com/photo-1539185441755-769473a23570?w=120')"><i class="bi bi-bag-plus"></i></button>
+        </div>
+      </div>
+      <div class="pcard-info">
+        <div class="pcard-marca">Block Brand</div>
+        <div class="pcard-nome">Block Classic OG</div>
+        <div><span class="pcard-preco">R$ 479,90</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CATEGORIAS -->
+<section class="sec-cats">
+  <div class="cat-item rev-l">
+    <img src="https://images.unsplash.com/photo-1460353581641-37baddab0fa2?w=800&q=80" alt="Tênis">
+    <div class="cat-ov-lima"></div>
+    <div class="cat-content">
+      <div class="cat-nome">TÊNIS &<br>SNEAKERS</div>
+      <a href="catalogo.html" class="btn-v">Explorar <i class="bi bi-arrow-right ms-1"></i></a>
+    </div>
+  </div>
+  <div class="cat-item rev-r">
+    <img src="https://images.unsplash.com/photo-1523398002811-999ca8dec234?w=800&q=80" alt="Streetwear">
+    <div class="cat-ov-azul"></div>
+    <div class="cat-content">
+      <div class="cat-nome">STREET<br>WEAR</div>
+      <a href="catalogo.html" class="btn-az">Explorar <i class="bi bi-arrow-right ms-1"></i></a>
+    </div>
+  </div>
+</section>
+
+<!-- POR QUE VELOZ -->
+<section class="sec-porque">
+  <div class="rev"><span class="slbl">Nossos diferenciais</span><h2 class="stitle">POR QUE<br>VELOZ</h2></div>
+  <div class="porque-grid">
+    <div class="porque-item rev">
+      <i class="bi bi-lightning-charge porque-icon"></i>
+      <div class="porque-ttl">Drops exclusivos</div>
+      <p class="porque-txt">Lançamentos toda semana. Peças limitadas selecionadas a dedo. Você fica sabendo antes de todo mundo.</p>
+    </div>
+    <div class="porque-item rev" data-d=".1">
+      <i class="bi bi-truck porque-icon"></i>
+      <div class="porque-ttl">Frete rápido</div>
+      <p class="porque-txt">Frete grátis acima de R$ 299. Envio em até 24h úteis. Rastreamento em tempo real no WhatsApp.</p>
+    </div>
+    <div class="porque-item rev" data-d=".2">
+      <i class="bi bi-arrow-repeat porque-icon"></i>
+      <div class="porque-ttl">Troca garantida</div>
+      <p class="porque-txt">30 dias para trocar, sem burocracia. Se não ficou bom no pé, a gente resolve. Simples assim.</p>
+    </div>
+  </div>
+</section>
+
+<!-- DEPOIMENTOS -->
+<section class="sec-dep">
+  <div class="rev"><span class="slbl">Quem comprou</span><h2 class="stitle">O QUE DIZEM<br>OS CLIENTES</h2></div>
+  <div class="dep-grid">
+    <div class="dep-card rev">
+      <div class="dep-stars">★★★★★</div>
+      <p class="dep-txt">"Chegou em 2 dias, embalagem impecável e o tênis é exatamente como nas fotos. Melhor loja de sneaker que já comprei."</p>
+      <div class="dep-autor">
+        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=80&q=80" alt="Pedro" class="dep-foto">
+        <div><div class="dep-nome">Pedro L.</div><div class="dep-tipo">Comprou Air Max Lime</div></div>
+      </div>
+    </div>
+    <div class="dep-card rev" data-d=".1">
+      <div class="dep-stars">★★★★★</div>
+      <p class="dep-txt">"Os drops são reais! Peguei o Block Runner antes de esgotar. Atendimento pelo WhatsApp super rápido."</p>
+      <div class="dep-autor">
+        <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=80&q=80" alt="Camila" class="dep-foto">
+        <div><div class="dep-nome">Camila R.</div><div class="dep-tipo">Comprou Block Runner V2</div></div>
+      </div>
+    </div>
+    <div class="dep-card rev" data-d=".2">
+      <div class="dep-stars">★★★★★</div>
+      <p class="dep-txt">"Troquei o tamanho sem nenhuma dificuldade. A política de troca é de verdade. Já é minha loja favorita."</p>
+      <div class="dep-autor">
+        <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=80&q=80" alt="Felipe" class="dep-foto">
+        <div><div class="dep-nome">Felipe M.</div><div class="dep-tipo">Comprou Street Runner Pro</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- NEWSLETTER -->
+<section class="sec-news">
+  <div class="rev-l">
+    <h2 class="news-ttl">ENTRE NO DROP<br>ANTES DE<br>TODO MUNDO.</h2>
+    <p class="news-sub">Receba os lançamentos direto no seu e-mail.</p>
+  </div>
+  <div class="rev-r">
+    <form class="news-form" onsubmit="return false">
+      <input type="email" class="news-input" placeholder="seu@email.com">
+      <button class="btn-news" onclick="showToast('✓ Você está no drop!')">ENTRAR</button>
+    </form>
+    <p style="font-family:'DM Mono',monospace;font-size:.65rem;color:rgba(13,13,13,.38);margin-top:.65rem;letter-spacing:.05em">Sem spam. Só drops.</p>
+  </div>
+</section>
+
+<!-- RODAPÉ -->
+<footer class="rodape">
+  <div class="rodape-grid">
+    <div>
+      <a href="index.html" class="rodape-logo">
+        <svg viewBox="0 0 130 34" fill="none"><text x="0" y="30" font-family="Bebas Neue,sans-serif" font-size="34" letter-spacing="2" fill="#F2F2F0">VEL</text><text x="78" y="30" font-family="Bebas Neue,sans-serif" font-size="34" letter-spacing="2" fill="#C8F135">O</text><text x="106" y="30" font-family="Bebas Neue,sans-serif" font-size="34" letter-spacing="2" fill="#1A6BFF" transform="skewX(-10) translate(4,0)">Z</text></svg>
+      </a>
+      <p class="rodape-desc">Sneakers & Streetwear em Campinas. Drops exclusivos, frete rápido e troca garantida.</p>
+      <div class="rodape-soc">
+        <a href="#"><i class="bi bi-instagram"></i></a>
+        <a href="#"><i class="bi bi-tiktok"></i></a>
+        <a href="#"><i class="bi bi-whatsapp"></i></a>
+        <a href="#"><i class="bi bi-pinterest"></i></a>
+      </div>
+    </div>
+    <div>
+      <p class="rodape-ttl">Navegação</p>
+      <ul class="rodape-lst">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="catalogo.html">Catálogo</a></li>
+        <li><a href="produto.html">Produto</a></li>
+        <li><a href="carrinho.html">Carrinho</a></li>
+        <li><a href="sobre.html">Sobre</a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="rodape-ttl">Categorias</p>
+      <ul class="rodape-lst">
+        <li><a href="catalogo.html">Tênis</a></li>
+        <li><a href="catalogo.html">Streetwear</a></li>
+        <li><a href="catalogo.html">Drops</a></li>
+        <li><a href="catalogo.html">Sale</a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="rodape-ttl">Ajuda</p>
+      <ul class="rodape-lst">
+        <li><a href="#">Trocas & devoluções</a></li>
+        <li><a href="#">Política de frete</a></li>
+        <li><a href="#">Guia de tamanhos</a></li>
+        <li><a href="sobre.html">Contato</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="rodape-bot">
+    <p>© 2024 VELOZ Sneakers & Streetwear · Todos os direitos reservados</p>
+    <p class="rodape-fict"><i class="bi bi-info-circle me-1"></i>Esta é uma loja fictícia criada exclusivamente para fins de portfólio.</p>
+    <p class="rodape-credito">Site desenvolvido por <a href="#">Marco</a> · Portfólio de desenvolvimento web</p>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

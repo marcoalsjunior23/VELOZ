@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Sobre — VELOZ</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+/* MANIFESTO */
+.sec-manifesto{min-height:80vh;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;text-align:center;padding:8rem 2.5rem}
+.manifesto-bg{position:absolute;inset:0;background:url('https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=1600&q=80') center/cover no-repeat;filter:brightness(.12) saturate(.2);z-index:0}
+.manifesto-content{position:relative;z-index:1;max-width:860px}
+.manifesto-label{font-family:'DM Mono',monospace;font-size:.68rem;font-weight:500;letter-spacing:.25em;text-transform:uppercase;color:var(--lima);display:flex;align-items:center;justify-content:center;gap:.75rem;margin-bottom:2rem;opacity:0;animation:fadeUp .7s ease forwards .2s}
+.manifesto-label::before,.manifesto-label::after{content:'';width:30px;height:1px;background:var(--lima)}
+.manifesto-titulo{font-family:'Bebas Neue',sans-serif;font-size:clamp(4rem,12vw,10rem);letter-spacing:.02em;line-height:.88;margin-bottom:2rem;opacity:0;animation:fadeUp .7s ease forwards .4s}
+.manifesto-titulo .lima{color:var(--lima)}
+.manifesto-titulo .azul{color:var(--azul)}
+.manifesto-frase{font-size:1.05rem;font-weight:300;color:rgba(242,242,240,.6);line-height:1.85;max-width:600px;margin:0 auto;opacity:0;animation:fadeUp .7s ease forwards .6s}
+
+/* HISTÓRIA */
+.sec-historia{display:grid;grid-template-columns:1fr 1fr;min-height:560px}
+.historia-img{position:relative;overflow:hidden;background:var(--p3)}
+.historia-img img{width:100%;height:100%;object-fit:cover;filter:saturate(.4) brightness(.7);transition:filter .5s}
+.historia-img:hover img{filter:saturate(.8) brightness(.9)}
+.historia-img-tag{position:absolute;bottom:2rem;left:2rem;background:var(--lima);color:var(--p);font-family:'Bebas Neue',sans-serif;font-size:1rem;letter-spacing:.1em;padding:.4rem .9rem}
+.historia-txt{background:var(--p2);padding:5rem 4rem;display:flex;flex-direction:column;justify-content:center}
+.historia-txt p{font-size:.95rem;font-weight:300;color:var(--czl);line-height:1.88;margin-bottom:1rem}
+
+/* VALORES */
+.sec-valores{padding:5rem 2.5rem;background:var(--p);border-top:1px solid var(--cz)}
+.valores-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--cz);border:1px solid var(--cz);margin-top:3rem}
+.valor-item{background:var(--p);padding:2.5rem 2rem;transition:background .2s}
+.valor-item:hover{background:var(--p2)}
+.valor-num{font-family:'Bebas Neue',sans-serif;font-size:5rem;letter-spacing:.04em;line-height:1;color:rgba(200,241,53,.1);margin-bottom:1rem;transition:color .3s}
+.valor-item:hover .valor-num{color:rgba(200,241,53,.3)}
+.valor-ttl{font-family:'Bebas Neue',sans-serif;font-size:1.5rem;letter-spacing:.04em;color:var(--br);margin-bottom:.6rem}
+.valor-txt{font-size:.875rem;font-weight:300;color:var(--czl);line-height:1.8}
+
+/* TIME */
+.sec-time{padding:5rem 2.5rem;background:var(--p2);border-top:1px solid var(--cz)}
+.time-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:.75rem;margin-top:2.5rem}
+.time-card{background:var(--p3);border:1px solid var(--cz);overflow:hidden;transition:border-color .2s,transform .2s}
+.time-card:hover{border-color:rgba(200,241,53,.3);transform:translateY(-4px)}
+.time-foto{height:260px;overflow:hidden;position:relative}
+.time-foto img{width:100%;height:100%;object-fit:cover;object-position:top;filter:saturate(.3) brightness(.7);transition:filter .5s,transform .5s}
+.time-card:hover .time-foto img{filter:saturate(.8) brightness(.9);transform:scale(1.04)}
+.time-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(13,13,13,.8) 0%,transparent 50%)}
+.time-info{padding:1.25rem 1.35rem}
+.time-nome{font-family:'Bebas Neue',sans-serif;font-size:1.4rem;letter-spacing:.04em;color:var(--br);margin-bottom:.2rem}
+.time-cargo{font-family:'DM Mono',monospace;font-size:.68rem;color:var(--lima);letter-spacing:.08em;text-transform:uppercase;margin-bottom:.5rem}
+.time-bio{font-size:.82rem;font-weight:300;color:var(--czl);line-height:1.7}
+
+/* CONTATO */
+.sec-contato{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--cz)}
+.contato-info{background:var(--lima);padding:5rem 4rem;display:flex;flex-direction:column;justify-content:center}
+.contato-info h2{font-family:'Bebas Neue',sans-serif;font-size:clamp(2.5rem,5vw,4rem);letter-spacing:.04em;line-height:.92;color:var(--p);margin-bottom:2rem}
+.cinfo{display:flex;align-items:flex-start;gap:.9rem;margin-bottom:1.5rem}
+.cinfo i{font-size:1.1rem;color:rgba(13,13,13,.5);margin-top:.1rem;flex-shrink:0}
+.cinfo-lbl{font-family:'DM Mono',monospace;font-size:.65rem;font-weight:500;letter-spacing:.15em;text-transform:uppercase;color:rgba(13,13,13,.5);display:block;margin-bottom:.15rem}
+.cinfo-val{font-size:.92rem;color:var(--p);line-height:1.5}
+.btn-wa{display:inline-flex;align-items:center;gap:.6rem;background:var(--p);color:var(--lima);font-family:'DM Mono',monospace;font-size:.75rem;font-weight:500;letter-spacing:.1em;text-transform:uppercase;padding:.85rem 1.75rem;text-decoration:none;margin-top:1.5rem;transition:background .2s}
+.btn-wa:hover{background:var(--p3);color:var(--lima)}
+
+.contato-form{background:var(--p2);padding:5rem 4rem;display:flex;flex-direction:column;justify-content:center}
+.contato-form h3{font-family:'Bebas Neue',sans-serif;font-size:2rem;letter-spacing:.04em;color:var(--br);margin-bottom:.4rem}
+.contato-form p{font-family:'DM Mono',monospace;font-size:.7rem;color:var(--czl);letter-spacing:.06em;margin-bottom:2rem}
+.vform{display:flex;flex-direction:column;gap:.75rem}
+.vform-grupo{display:flex;flex-direction:column;gap:.35rem}
+.vform-grupo label{font-family:'DM Mono',monospace;font-size:.66rem;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--czl)}
+.vform-grupo input,.vform-grupo select,.vform-grupo textarea{font-family:'DM Sans',sans-serif;font-size:.88rem;font-weight:300;color:var(--br);background:var(--p3);border:1px solid var(--cz);padding:.75rem 1rem;outline:none;transition:border-color .2s;width:100%}
+.vform-grupo input::placeholder,.vform-grupo textarea::placeholder{color:var(--czm)}
+.vform-grupo input:focus,.vform-grupo select:focus,.vform-grupo textarea:focus{border-color:var(--lima)}
+.vform-grupo textarea{resize:none}
+.vform-row{display:grid;grid-template-columns:1fr 1fr;gap:.75rem}
+
+/* LINHA LIMA */
+.linha-lima{background:var(--lima);padding:3.5rem 2.5rem;text-align:center}
+.linha-lima h2{font-family:'Bebas Neue',sans-serif;font-size:clamp(2rem,5vw,4rem);letter-spacing:.04em;line-height:.9;color:var(--p);margin-bottom:1.5rem}
+
+@media(max-width:991px){
+  .sec-historia,.sec-contato{grid-template-columns:1fr}
+  .historia-img{min-height:300px}
+  .historia-txt,.contato-info,.contato-form{padding:3rem 1.5rem}
+  .sec-valores,.sec-time{padding:4rem 1.5rem}
+  .valores-grid,.time-grid{grid-template-columns:1fr}
+  .vform-row{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<div class="cursor"></div><div class="cursor-ring"></div>
+<div class="cart-overlay" id="cartOverlay"></div>
+<div class="cart-drawer" id="cartDrawer">
+  <div class="cart-head"><span class="cart-head-title">CARRINHO</span><button class="cart-x" onclick="closeCart()"><i class="bi bi-x-lg"></i></button></div>
+  <div class="cart-body" id="cartBody"></div>
+  <div class="cart-foot"><div class="cart-total"><span class="cart-total-lbl">Total</span><span class="cart-total-val" id="cartTotalVal">R$ 0,00</span></div><a href="carrinho.html" class="btn-v w-100 mb-2" style="display:flex">Ver carrinho <i class="bi bi-arrow-right ms-1"></i></a><p class="cart-frete">Frete grátis acima de R$ 299</p></div>
+</div>
+<div id="topbar"><div class="topbar-track"><span>🔥 DROP: Air Max Lime</span><span>📦 Frete grátis +R$299</span><span>↩️ Troca em 30 dias</span><span>⚡ Novos drops toda semana</span><span>🔥 DROP: Air Max Lime</span><span>📦 Frete grátis +R$299</span><span>↩️ Troca em 30 dias</span><span>⚡ Novos drops toda semana</span></div></div>
+<nav id="nav">
+  <a href="index.html" class="nav-logo"><svg viewBox="0 0 130 34" fill="none"><text x="0" y="30" font-family="Bebas Neue,sans-serif" font-size="34" letter-spacing="2" fill="#F2F2F0">VEL</text><text x="78" y="30" font-family="Bebas Neue,sans-serif" font-size="34" letter-spacing="2" fill="#C8F135">O</text><text x="106" y="30" font-family="Bebas Neue,sans-serif" font-size="34" letter-spacing="2" fill="#1A6BFF" transform="skewX(-10) translate(4,0)">Z</text></svg></a>
+  <ul class="nav-links"><li><a href="index.html">Home</a></li><li><a href="catalogo.html">Catálogo</a></li><li><a href="sobre.html">Sobre</a></li></ul>
+  <div class="nav-icons"><button class="nav-icon"><i class="bi bi-search"></i></button><button class="nav-icon" onclick="openCart()"><i class="bi bi-bag"></i><span class="cart-badge">0</span></button></div>
+  <button class="nav-tog"><span></span><span></span><span></span></button>
+</nav>
+
+<!-- MANIFESTO -->
+<section class="sec-manifesto">
+  <div class="manifesto-bg"></div>
+  <div class="manifesto-content">
+    <div class="manifesto-label">Campinas, SP · Desde 2019</div>
+    <h1 class="manifesto-titulo">NÃO É PRA<br><span class="lima">TODO</span><br><span class="azul">MUNDO.</span></h1>
+    <p class="manifesto-frase">A VELOZ nasceu pra quem sabe o que quer. Drops limitados, tênis que contam história e um estilo que não precisa de aprovação.</p>
+  </div>
+</section>
+
+<!-- HISTÓRIA -->
+<section class="sec-historia">
+  <div class="historia-img rev-l">
+    <img src="https://images.unsplash.com/photo-1460353581641-37baddab0fa2?w=900&q=80" alt="VELOZ">
+    <div class="historia-img-tag">Est. 2019</div>
+  </div>
+  <div class="historia-txt rev-r">
+    <span class="slbl">Nossa história</span>
+    <h2 class="stitle" style="margin-bottom:1.5rem">Começou com<br>um tênis.<br><span style="color:var(--lima)">Virou cultura.</span></h2>
+    <p>Em 2019, Rafael e Lucas abriram a VELOZ num pequeno espaço no Centro de Campinas com um estoque de 40 pares de tênis e uma conta no Instagram. A ideia era simples: trazer pra Campinas os drops que o pessoal precisava ir até São Paulo pra encontrar.</p>
+    <p>Em 6 meses, a conta tinha 20 mil seguidores. Em 1 ano, já atendiam pedidos de todo o Brasil. Hoje a VELOZ é referência em streetwear e tênis exclusivos, com mais de 500 drops realizados e uma comunidade fiel que sabe: quando sai um drop da VELOZ, não dá pra esperar.</p>
+    <p style="margin-bottom:0">A gente não vende produto. A gente vende a sensação de chegar num lugar e ser notado.</p>
+  </div>
+</section>
+
+<!-- VALORES -->
+<section class="sec-valores">
+  <div class="rev"><span class="slbl">O que nos move</span><h2 class="stitle">NOSSOS<br>VALORES</h2></div>
+  <div class="valores-grid">
+    <div class="valor-item rev">
+      <div class="valor-num">01</div>
+      <div class="valor-ttl">Autenticidade</div>
+      <p class="valor-txt">Não vendemos tendência. Vendemos identidade. Cada peça que entra no nosso catálogo foi escolhida porque tem personalidade própria.</p>
+    </div>
+    <div class="valor-item rev" data-d=".1">
+      <div class="valor-num">02</div>
+      <div class="valor-ttl">Exclusividade</div>
+      <p class="valor-txt">Drops limitados não são marketing. É o nosso jeito de garantir que o que você compra aqui não vai estar no pé de todo mundo.</p>
+    </div>
+    <div class="valor-item rev" data-d=".2">
+      <div class="valor-num">03</div>
+      <div class="valor-ttl">Comunidade</div>
+      <p class="valor-txt">A VELOZ é maior que a loja. É a galera que troca foto no grupo, que avisa quando sai drop, que manda foto do unboxing às 7h da manhã.</p>
+    </div>
+  </div>
+</section>
+
+<!-- TIME -->
+<section class="sec-time">
+  <div class="rev"><span class="slbl">Quem faz acontecer</span><h2 class="stitle">NOSSO TIME</h2></div>
+  <div class="time-grid">
+    <div class="time-card rev">
+      <div class="time-foto"><img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=600&q=80" alt="Rafael"><div class="time-overlay"></div></div>
+      <div class="time-info"><div class="time-nome">Rafael Andrade</div><div class="time-cargo">Co-fundador & Diretor Criativo</div><p class="time-bio">Sneakerhead desde os 14 anos. Responsável pela curadoria dos drops e pela identidade visual da marca.</p></div>
+    </div>
+    <div class="time-card rev" data-d=".1">
+      <div class="time-foto"><img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=600&q=80" alt="Lucas"><div class="time-overlay"></div></div>
+      <div class="time-info"><div class="time-nome">Lucas Mendes</div><div class="time-cargo">Co-fundador & CEO</div><p class="time-bio">Ex-varejista com 8 anos de experiência. Comanda o crescimento da VELOZ e as parcerias com marcas internacionais.</p></div>
+    </div>
+    <div class="time-card rev" data-d=".2">
+      <div class="time-foto"><img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=600&q=80" alt="Camila"><div class="time-overlay"></div></div>
+      <div class="time-info"><div class="time-nome">Camila Torres</div><div class="time-cargo">Head de Marketing & Comunidade</div><p class="time-bio">A responsável por fazer a VELOZ virar o assunto do rolê. Gerencia o Instagram, os drops e a comunidade fiel da marca.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- LINHA CTA -->
+<div class="linha-lima rev">
+  <h2>ENTRE NO DROP.<br>SEJA O PRIMEIRO.</h2>
+  <a href="catalogo.html" class="btn-v" style="font-size:.85rem">Explorar catálogo <i class="bi bi-arrow-right ms-1"></i></a>
+</div>
+
+<!-- CONTATO -->
+<section class="sec-contato">
+  <div class="contato-info rev-l">
+    <h2>FALE COM<br>A VELOZ</h2>
+    <div class="cinfo"><i class="bi bi-geo-alt-fill"></i><div><span class="cinfo-lbl">Endereço</span><span class="cinfo-val">Rua Barão de Jaguara, 890<br>Centro · Campinas, SP</span></div></div>
+    <div class="cinfo"><i class="bi bi-clock-fill"></i><div><span class="cinfo-lbl">Horário</span><span class="cinfo-val">Seg–Sex: 10h às 19h<br>Sáb: 10h às 16h</span></div></div>
+    <div class="cinfo"><i class="bi bi-envelope-fill"></i><div><span class="cinfo-lbl">E-mail</span><span class="cinfo-val">contato@veloz.com.br</span></div></div>
+    <div class="cinfo"><i class="bi bi-instagram"></i><div><span class="cinfo-lbl">Instagram</span><span class="cinfo-val">@veloz.campinas</span></div></div>
+    <a href="https://wa.me/5519999990000" class="btn-wa" target="_blank"><i class="bi bi-whatsapp"></i>Falar no WhatsApp</a>
+  </div>
+  <div class="contato-form rev-r">
+    <h3>MANDE UMA MENSAGEM</h3>
+    <p>Respondemos em até 24h úteis.</p>
+    <form class="vform" onsubmit="return false">
+      <div class="vform-row">
+        <div class="vform-grupo"><label>Nome</label><input type="text" placeholder="Seu nome"></div>
+        <div class="vform-grupo"><label>E-mail</label><input type="email" placeholder="seu@email.com"></div>
+      </div>
+      <div class="vform-grupo"><label>Assunto</label>
+        <select><option value="" disabled selected>Selecione...</option><option>Pedido e entrega</option><option>Troca e devolução</option><option>Parceria</option><option>Outro</option></select>
+      </div>
+      <div class="vform-grupo"><label>Mensagem</label><textarea rows="4" placeholder="Como podemos ajudar?"></textarea></div>
+      <button type="submit" class="btn-v" onclick="showToast('✓ Mensagem enviada! Em breve retornamos.')">Enviar mensagem <i class="bi bi-send ms-1"></i></button>
+    </form>
+  </div>
+</section>
+
+<footer class="rodape">
+  <div class="rodape-grid">
+    <div><a href="index.html" class="rodape-logo"><svg viewBox="0 0 130 34" fill="none"><text x="0" y="30" font-family="Bebas Neue,sans-serif" font-size="34" letter-spacing="2" fill="#F2F2F0">VEL</text><text x="78" y="30" font-family="Bebas Neue,sans-serif" font-size="34" letter-spacing="2" fill="#C8F135">O</text><text x="106" y="30" font-family="Bebas Neue,sans-serif" font-size="34" letter-spacing="2" fill="#1A6BFF" transform="skewX(-10) translate(4,0)">Z</text></svg></a><p class="rodape-desc">Sneakers & Streetwear em Campinas. Drops exclusivos, frete rápido e troca garantida.</p><div class="rodape-soc"><a href="#"><i class="bi bi-instagram"></i></a><a href="#"><i class="bi bi-tiktok"></i></a><a href="#"><i class="bi bi-whatsapp"></i></a><a href="#"><i class="bi bi-pinterest"></i></a></div></div>
+    <div><p class="rodape-ttl">Navegação</p><ul class="rodape-lst"><li><a href="index.html">Home</a></li><li><a href="catalogo.html">Catálogo</a></li><li><a href="produto.html">Produto</a></li><li><a href="carrinho.html">Carrinho</a></li><li><a href="sobre.html">Sobre</a></li></ul></div>
+    <div><p class="rodape-ttl">Categorias</p><ul class="rodape-lst"><li><a href="catalogo.html">Tênis</a></li><li><a href="catalogo.html">Streetwear</a></li><li><a href="catalogo.html">Drops</a></li><li><a href="catalogo.html">Sale</a></li></ul></div>
+    <div><p class="rodape-ttl">Ajuda</p><ul class="rodape-lst"><li><a href="#">Trocas & devoluções</a></li><li><a href="#">Política de frete</a></li><li><a href="#">Guia de tamanhos</a></li><li><a href="sobre.html">Contato</a></li></ul></div>
+  </div>
+  <div class="rodape-bot"><p>© 2024 VELOZ Sneakers & Streetwear · Todos os direitos reservados</p><p class="rodape-fict"><i class="bi bi-info-circle me-1"></i>Esta é uma loja fictícia criada exclusivamente para fins de portfólio.</p><p class="rodape-credito">Site desenvolvido por <a href="#">Marco</a> · Portfólio de desenvolvimento web</p></div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
